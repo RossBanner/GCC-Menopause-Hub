@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}{{ event.title }} | {{ site_settings.name }}{% endblock %}
+
+{% block content %}
+<section class="hero hero-page">
+    <div class="wrapper split-hero">
+        <div>
+            <p class="eyebrow">{{ event.date_label }} | {{ event.city }}</p>
+            <h1>{{ event.title }}</h1>
+            <p class="lead">{{ event.summary }}</p>
+            <p><strong>Time:</strong> {{ event.time_label }}</p>
+            <p><strong>Venue:</strong> {{ event.venue }}</p>
+        </div>
+        <div class="hero-panel">
+            <span class="pill">{{ event.status }}</span>
+            <h2>About the event</h2>
+            {% for paragraph in event.about %}
+                <p>{{ paragraph }}</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrapper split-grid">
+        <article class="story-block">
+            <h2>What was covered</h2>
+            {% for paragraph in event.about %}
+                <p>{{ paragraph }}</p>
+            {% endfor %}
+        </article>
+        <article class="story-block">
+            <h2>Speakers and contributors</h2>
+            <ul class="clean-list">
+                {% for speaker in event.speakers %}
+                    <li>{{ speaker }}</li>
+                {% endfor %}
+            </ul>
+        </article>
+    </div>
+</section>
+
+<section class="section section-soft">
+    <div class="wrapper form-panel">
+        <div>
+            <p class="eyebrow">Event Enquiry</p>
+            <h2>{% if event.registration_open %}Register your interest{% else %}Join the next event update list{% endif %}</h2>
+            <p>Use this form to ask about access, partnership opportunities, or future event announcements.</p>
+        </div>
+        <form class="site-form" action="{{ url_for('main.submit_form') }}" method="post">
+            <input type="hidden" name="form_type" value="event_registration">
+            <input type="hidden" name="redirect_to" value="{{ request.path }}">
+            <input type="hidden" name="source_page" value="{{ request.path }}">
+            <input type="hidden" name="target_slug" value="{{ event.slug }}">
+            <label>
+                Full name
+                <input type="text" name="full_name" required>
+            </label>
+            <label>
+                Email
+                <input type="email" name="email" required>
+            </label>
+            <label>
+                Phone
+                <input type="text" name="phone">
+            </label>
+            <label>
+                Subject
+                <input type="text" name="subject" value="{{ event.title }}">
+            </label>
+            <label class="full-width">
+                Message
+                <textarea name="message" rows="6" required></textarea>
+            </label>
+            <button type="submit">{% if event.registration_open %}Submit Interest{% else %}Request Update{% endif %}</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

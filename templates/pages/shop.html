@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Shop | {{ site_settings.name }}{% endblock %}
+
+{% block content %}
+<section class="hero hero-page">
+    <div class="wrapper narrow">
+        <p class="eyebrow">Curated Shop</p>
+        <h1>Tried and Tested</h1>
+        <p class="lead">A curated space for featured offers, summit listings, and wellbeing-focused concepts that support the menopause journey.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrapper card-grid">
+        {% for item in items %}
+            <article class="card">
+                <p class="card-tag">{{ item.tag }} | {{ item.status }}</p>
+                <h2>{{ item.name }}</h2>
+                <p>{{ item.description }}</p>
+                <a class="text-link" href="{{ item.href }}">Explore item</a>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

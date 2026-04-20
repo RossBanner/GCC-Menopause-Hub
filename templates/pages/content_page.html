@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} | {{ site_settings.name }}{% endblock %}
+
+{% block content %}
+<section class="hero hero-page">
+    <div class="wrapper narrow">
+        <p class="eyebrow">The GCC Menopause Hub</p>
+        <h1>{{ page.title }}</h1>
+        <p class="lead">{{ page.subtitle }}</p>
+        <p>{{ page.lead }}</p>
+    </div>
+</section>
+
+{% if page.stats %}
+<section class="section">
+    <div class="wrapper stats-grid">
+        {% for stat in page.stats %}
+            <article class="stat-card">
+                <strong>{{ stat.value }}</strong>
+                <span>{{ stat.label }}</span>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="section">
+    <div class="wrapper split-grid">
+        {% for section in page.sections %}
+            <article class="story-block">
+                <h2>{{ section.title }}</h2>
+                <p>{{ section.body }}</p>
+                {% if section.bullets %}
+                    <ul class="clean-list">
+                        {% for bullet in section.bullets %}
+                            <li>{{ bullet }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </article>
+        {% endfor %}
+    </div>
+</section>
+
+{% if page.highlights %}
+<section class="section section-soft">
+    <div class="wrapper">
+        <div class="card-grid">
+            {% for highlight in page.highlights %}
+                <article class="card">
+                    <h3>{{ highlight.title }}</h3>
+                    <p>{{ highlight.description }}</p>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if page.form %}
+<section class="section">
+    <div class="wrapper form-panel">
+        <div>
+            <p class="eyebrow">Enquiry Form</p>
+            <h2>{{ page.form.title }}</h2>
+            <p>{{ page.form.intro }}</p>
+        </div>
+        <form class="site-form" action="{{ url_for('main.submit_form') }}" method="post">
+            <input type="hidden" name="form_type" value="{{ page.form.type }}">
+            <input type="hidden" name="redirect_to" value="{{ request.path }}">
+            <input type="hidden" name="source_page" value="{{ request.path }}">
+            <label>
+                Full name
+                <input type="text" name="full_name" required>
+            </label>
+            <label>
+                Email
+                <input type="email" name="email" required>
+            </label>
+            <label>
+                Phone
+                <input type="text" name="phone">
+            </label>
+            <label>
+                Company or organization
+                <input type="text" name="company">
+            </label>
+            <label>
+                Subject
+                <input type="text" name="subject">
+            </label>
+            <label class="full-width">
+                Message
+                <textarea name="message" rows="6" required></textarea>
+            </label>
+            <button type="submit">{{ page.form.submit_label }}</button>
+        </form>
+    </div>
+</section>
+{% endif %}
+
+{% if page.cta %}
+<section class="section section-accent">
+    <div class="wrapper cta-panel">
+        <div>
+            <p class="eyebrow">Next Step</p>
+            <h2>{{ page.cta.title }}</h2>
+            <p>{{ page.cta.body }}</p>
+        </div>
+        <a class="button button-primary" href="{{ page.cta.button.href }}">{{ page.cta.button.label }}</a>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

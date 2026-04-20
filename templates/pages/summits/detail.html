@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}{{ summit.title }} | {{ site_settings.name }}{% endblock %}
+
+{% block content %}
+<section class="hero hero-page">
+    <div class="wrapper split-hero">
+        <div>
+            <p class="eyebrow">{{ summit.date_label }} | {{ summit.location }}</p>
+            <h1>{{ summit.title }}</h1>
+            <p class="lead">{{ summit.subtitle }}</p>
+            <p>{{ summit.summary }}</p>
+        </div>
+        <div class="hero-panel">
+            <span class="pill">{{ summit.status }}</span>
+            <h2>Is this for you?</h2>
+            <ul class="clean-list">
+                {% for audience in summit.audiences %}
+                    <li>{{ audience }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrapper">
+        <div class="section-heading">
+            <p class="eyebrow">Summit Experience</p>
+            <h2>The day at a glance</h2>
+        </div>
+        <div class="timeline">
+            {% for item in summit.timeline %}
+                <article class="timeline-item">
+                    <span>{{ item.time }}</span>
+                    <div>
+                        <h3>{{ item.title }}</h3>
+                        <p>{{ item.description }}</p>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section section-accent">
+    <div class="wrapper cta-panel">
+        <div>
+            <p class="eyebrow">For Brands & Partners</p>
+            <h2>Partner with the movement</h2>
+            <p>{{ summit.partner_copy }}</p>
+        </div>
+        <a class="button button-primary" href="{{ url_for('main.corporate_partnerships') }}">Explore Partnerships</a>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrapper form-panel">
+        <div>
+            <p class="eyebrow">Secure Your Place</p>
+            <h2>{{ summit.form.title }}</h2>
+            <p>{{ summit.form.intro }}</p>
+        </div>
+        <form class="site-form" action="{{ url_for('main.submit_form') }}" method="post">
+            <input type="hidden" name="form_type" value="{{ summit.form.type }}">
+            <input type="hidden" name="redirect_to" value="{{ request.path }}">
+            <input type="hidden" name="source_page" value="{{ request.path }}">
+            <input type="hidden" name="target_slug" value="{{ summit.slug }}">
+            <label>
+                Full name
+                <input type="text" name="full_name" required>
+            </label>
+            <label>
+                Email
+                <input type="email" name="email" required>
+            </label>
+            <label>
+                Phone
+                <input type="text" name="phone">
+            </label>
+            <label>
+                Company or organization
+                <input type="text" name="company">
+            </label>
+            <label class="full-width">
+                Message
+                <textarea name="message" rows="6" required>I'd like to receive summit updates and registration information.</textarea>
+            </label>
+            <button type="submit">{{ summit.form.submit_label }}</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

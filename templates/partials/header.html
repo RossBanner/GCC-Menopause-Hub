@@ -1,0 +1,28 @@
+<header class="site-header">
+    <div class="wrapper header-inner">
+        <a class="brand-mark" href="{{ url_for('main.home') }}" aria-label="{{ site_settings.name }}">
+            <img src="{{ site_settings.logo_url }}" alt="{{ site_settings.name }}">
+        </a>
+
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav">
+            Menu
+        </button>
+
+        <nav class="site-nav" id="site-nav" data-menu>
+            <ul>
+                {% for item in navigation %}
+                    <li class="{% if item.children %}has-dropdown{% endif %}">
+                        <a href="{{ item.href if item.href is defined else '#' }}">{{ item.label }}</a>
+                        {% if item.children %}
+                            <ul class="dropdown">
+                                {% for child in item.children %}
+                                    <li><a href="{{ child.href }}">{{ child.label }}</a></li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        </nav>
+    </div>
+</header>

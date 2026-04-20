@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Submission Admin | {{ site_settings.name }}{% endblock %}
+
+{% block content %}
+<section class="hero hero-page">
+    <div class="wrapper narrow">
+        <p class="eyebrow">Local Review</p>
+        <h1>Submission Admin</h1>
+        <p class="lead">This simple page helps you confirm that forms are storing entries in SQLite.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrapper split-grid">
+        <article class="story-block">
+            <h2>Newsletter Signups</h2>
+            {% for item in activity.newsletter %}
+                <div class="admin-entry">
+                    <p><strong>{{ item.email }}</strong></p>
+                    <p>{{ item.source_page }}</p>
+                    <p>{{ item.created_at }}</p>
+                </div>
+            {% else %}
+                <p>No newsletter signups yet.</p>
+            {% endfor %}
+        </article>
+
+        <article class="story-block">
+            <h2>Form Submissions</h2>
+            {% for item in activity.forms %}
+                <div class="admin-entry">
+                    <p><strong>{{ item.full_name }}</strong> | {{ item.form_type }}</p>
+                    <p>{{ item.email }}</p>
+                    <p>{{ item.subject }}</p>
+                    <p>{{ item.message }}</p>
+                    <p>{{ item.created_at }}</p>
+                </div>
+            {% else %}
+                <p>No form submissions yet.</p>
+            {% endfor %}
+        </article>
+    </div>
+</section>
+{% endblock %}

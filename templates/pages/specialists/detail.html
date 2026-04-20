@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}{{ specialist.name }} | {{ site_settings.name }}{% endblock %}
+
+{% block content %}
+<section class="hero hero-page">
+    <div class="wrapper split-hero">
+        <div>
+            <p class="eyebrow">{{ specialist.role }}</p>
+            <h1>{{ specialist.name }}</h1>
+            <p class="lead">{{ specialist.specialty }}</p>
+            <p>{{ specialist.summary }}</p>
+            <p><strong>Location:</strong> {{ specialist.location }}</p>
+        </div>
+        <div class="hero-panel">
+            <h2>Work With {{ specialist.name.split(' ')[0] }}</h2>
+            <p><a href="mailto:{{ specialist.contact.email }}">{{ specialist.contact.email }}</a></p>
+            <p><a href="tel:{{ specialist.contact.phone | replace(' ', '') }}">{{ specialist.contact.phone }}</a></p>
+            <p><a href="{{ specialist.contact.whatsapp }}" target="_blank" rel="noreferrer">WhatsApp</a></p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrapper split-grid">
+        <article class="story-block">
+            <h2>About</h2>
+            {% for paragraph in specialist.bio %}
+                <p>{{ paragraph }}</p>
+            {% endfor %}
+        </article>
+        <article class="story-block">
+            <h2>Areas of Support</h2>
+            <ul class="clean-list">
+                {% for service in specialist.services %}
+                    <li>{{ service }}</li>
+                {% endfor %}
+            </ul>
+        </article>
+    </div>
+</section>
+
+<section class="section section-soft">
+    <div class="wrapper form-panel">
+        <div>
+            <p class="eyebrow">Specialist Enquiry</p>
+            <h2>Ask about working with {{ specialist.name }}</h2>
+            <p>Use the form to send an enquiry that references this specialist profile.</p>
+        </div>
+        <form class="site-form" action="{{ url_for('main.submit_form') }}" method="post">
+            <input type="hidden" name="form_type" value="specialist">
+            <input type="hidden" name="redirect_to" value="{{ request.path }}">
+            <input type="hidden" name="source_page" value="{{ request.path }}">
+            <input type="hidden" name="target_slug" value="{{ specialist.slug }}">
+            <label>
+                Full name
+                <input type="text" name="full_name" required>
+            </label>
+            <label>
+                Email
+                <input type="email" name="email" required>
+            </label>
+            <label>
+                Phone
+                <input type="text" name="phone">
+            </label>
+            <label>
+                Subject
+                <input type="text" name="subject" value="Specialist enquiry">
+            </label>
+            <label class="full-width">
+                Message
+                <textarea name="message" rows="6" required></textarea>
+            </label>
+            <button type="submit">Send Enquiry</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

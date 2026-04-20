@@ -1,0 +1,31 @@
+<footer class="site-footer">
+    <section class="newsletter-band">
+        <div class="wrapper newsletter-band__inner">
+            <div>
+                <h2>Join our community and subscribe to our newsletter</h2>
+            </div>
+            {% include "partials/newsletter_form.html" %}
+        </div>
+    </section>
+
+    <div class="wrapper footer-grid footer-grid-centered">
+        <div>
+            <h2>{{ site_settings.whatsapp_title }}</h2>
+            <a class="footer-whatsapp" href="{{ site_settings.whatsapp_url }}" target="_blank" rel="noreferrer">
+                <img src="{{ home.whatsapp_logo_url if home is defined else 'https://static.wixstatic.com/media/6de106_e8a31a2e9a474fa8b98583faf8c2988b~mv2.png/v1/fill/w_58,h_54,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/whatsapp-png-logo-1_edited.png' }}" alt="WhatsApp">
+            </a>
+            <p><a href="{{ url_for('main.privacy_policy') }}">Privacy Policy</a></p>
+            <div class="footer-socials">
+                {% for social in site_settings.socials %}
+                    <a href="{{ social.url }}" target="_blank" rel="noreferrer" aria-label="{{ social.label }}">
+                        <img src="{{ social.icon_url }}" alt="{{ social.label }}">
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="wrapper footer-bottom">
+        <p>&copy; {{ current_year }} {{ site_settings.name }}. Recreated with Flask and HTML.</p>
+    </div>
+</footer>

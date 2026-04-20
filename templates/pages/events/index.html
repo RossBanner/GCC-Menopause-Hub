@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Our Events | {{ site_settings.name }}{% endblock %}
+
+{% block content %}
+<section class="hero hero-page">
+    <div class="wrapper narrow">
+        <p class="eyebrow">Community Calendar</p>
+        <h1>Our Events</h1>
+        <p class="lead">Workshops, conversations, and summit experiences designed to support women and the wider community.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrapper">
+        <div class="section-heading">
+            <p class="eyebrow">Upcoming</p>
+            <h2>Register interest and save the date</h2>
+        </div>
+        <div class="card-grid">
+            {% for event in event_groups.upcoming %}
+                <article class="card">
+                    <p class="card-tag">{{ event.date_label }} | {{ event.city }}</p>
+                    <h3>{{ event.title }}</h3>
+                    <p>{{ event.summary }}</p>
+                    <a class="text-link" href="{{ url_for('main.event_detail', slug=event.slug) }}">View details</a>
+                </article>
+            {% else %}
+                <article class="card">
+                    <h3>No upcoming events listed</h3>
+                    <p>New community experiences are in development. Subscribe below for updates.</p>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section section-soft">
+    <div class="wrapper">
+        <div class="section-heading">
+            <p class="eyebrow">Past Events</p>
+            <h2>Moments that helped build the Hub</h2>
+        </div>
+        <div class="card-grid">
+            {% for event in event_groups.past %}
+                <article class="card">
+                    <p class="card-tag">{{ event.date_label }} | {{ event.status }}</p>
+                    <h3>{{ event.title }}</h3>
+                    <p>{{ event.summary }}</p>
+                    <a class="text-link" href="{{ url_for('main.event_detail', slug=event.slug) }}">See recap</a>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

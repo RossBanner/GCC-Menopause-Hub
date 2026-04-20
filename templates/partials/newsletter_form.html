@@ -1,0 +1,8 @@
+<form class="newsletter-form" action="{{ url_for('main.submit_form') }}" method="post">
+    <input type="hidden" name="form_type" value="newsletter">
+    <input type="hidden" name="redirect_to" value="{{ request.path }}">
+    <input type="hidden" name="source_page" value="{{ request.path }}">
+    <label class="sr-only" for="newsletter-email">Email address</label>
+    <input id="newsletter-email" name="email" type="email" placeholder="Enter your email" required>
+    <button type="submit">Subscribe</button>
+</form>

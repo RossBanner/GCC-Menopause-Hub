@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}Home | {{ site_settings.name }}{% endblock %}
+
+{% block content %}
+<section class="summit-banner">
+    <div class="wrapper summit-banner__inner">
+        <div>
+            <p class="eyebrow">Featured Event</p>
+            <h2>{{ home.summit_banner.title }}</h2>
+        </div>
+        <img class="summit-banner__date" src="{{ home.summit_banner.date_image_url }}" alt="Summit date">
+        <a class="button button-primary" href="{{ home.summit_banner.cta_url }}" target="_blank" rel="noreferrer">{{ home.summit_banner.cta_label }}</a>
+    </div>
+</section>
+
+<section class="hero hero-home">
+    <div class="hero-image-shell wrapper">
+        <img src="{{ home.hero.image_url }}" alt="Hero image for The GCC Menopause Hub">
+        <div class="hero-image-copy">
+            <h1>{{ home.hero.title }}</h1>
+            <h2>{{ home.hero.subtitle }}</h2>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrapper">
+        <div class="welcome-block">
+            <img src="{{ home.welcome.image_url }}" alt="Decorative welcome asset">
+            <div class="welcome-copy">
+                <h2>{{ home.welcome.title }}</h2>
+                <p>{{ home.welcome.body }}</p>
+                <p>{{ home.welcome.body_secondary }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrapper">
+        <div class="homepage-feature-grid">
+            {% for card in home.feature_cards %}
+                <a class="feature-tile" href="{{ card.href }}">
+                    <img src="{{ card.image_url }}" alt="{{ card.title }}">
+                    <span class="feature-tile__title">{{ card.title_html|safe }}</span>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrapper">
+        <div class="logo-gallery">
+            {% for logo in home.supporter_logos %}
+                <div class="logo-gallery__item">
+                    <img src="{{ logo }}" alt="Community supporter logo">
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrapper">
+        <h3 class="homepage-section-title sponsors-title">Our Sponsors</h3>
+        <div class="logo-gallery logo-gallery--wide">
+            {% for logo in home.sponsor_logos %}
+                <div class="logo-gallery__item">
+                    <img src="{{ logo }}" alt="Sponsor logo">
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section homepage-insights">
+    <div class="wrapper">
+        <h3 class="homepage-section-title">Insights</h3>
+        <div class="insight-grid">
+            {% for item in home.insights %}
+                <a class="insight-card" href="{{ item.href }}">
+                    <img src="{{ item.image_url }}" alt="{{ item.title }}">
+                    <span>{{ item.title }}</span>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section section-soft legacy-hide">
+    <div class="wrapper">
+        <div class="section-heading">
+            <p class="eyebrow">Featured Specialists</p>
+            <h2>Meet women and experts shaping the conversation</h2>
+        </div>
+        <div class="card-grid">
+            {% for specialist in home.featured_specialists %}
+                <article class="card">
+                    <p class="card-tag">{{ specialist.role }}</p>
+                    <h3>{{ specialist.name }}</h3>
+                    <p>{{ specialist.summary }}</p>
+                    <a class="text-link" href="{{ url_for('main.specialist_detail', slug=specialist.slug) }}">View profile</a>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section legacy-hide">
+    <div class="wrapper">
+        <div class="section-heading">
+            <p class="eyebrow">Upcoming</p>
+            <h2>Events and summit activity</h2>
+        </div>
+        <div class="card-grid">
+            {% for event in home.upcoming_events %}
+                <article class="card">
+                    <p class="card-tag">{{ event.date_label }} | {{ event.city }}</p>
+                    <h3>{{ event.title }}</h3>
+                    <p>{{ event.summary }}</p>
+                    <a class="text-link" href="{{ url_for('main.event_detail', slug=event.slug) }}">View details</a>
+                </article>
+            {% else %}
+                <article class="card">
+                    <h3>More events are coming soon</h3>
+                    <p>The community calendar is still active, so check back for fresh launches and announcements.</p>
+                    <a class="text-link" href="{{ url_for('main.events_index') }}">Browse all events</a>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section legacy-hide">
+    <div class="wrapper">
+        <div class="section-heading">
+            <p class="eyebrow">Insights</p>
+            <h2>From the TMH Blog</h2>
+        </div>
+        <div class="card-grid">
+            {% for post in home.featured_posts %}
+                <article class="card">
+                    <p class="card-tag">{{ post.category }} | {{ post.read_time }}</p>
+                    <h3>{{ post.title }}</h3>
+                    <p>{{ post.excerpt }}</p>
+                    <a class="text-link" href="{{ url_for('main.blog_detail', slug=post.slug) }}">Read article</a>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section section-soft">
+    <div class="wrapper community-panel">
+        <div>
+            <h2>{{ home.whatsapp_title }}</h2>
+            <img class="community-panel__icon" src="{{ home.whatsapp_logo_url }}" alt="WhatsApp logo">
+        </div>
+        <a class="button button-primary" href="{{ site_settings.whatsapp_url }}" target="_blank" rel="noreferrer">Join WhatsApp</a>
+    </div>
+</section>
+{% endblock %}

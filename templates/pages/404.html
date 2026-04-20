@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | {{ site_settings.name }}{% endblock %}
+
+{% block content %}
+<section class="hero hero-page">
+    <div class="wrapper narrow">
+        <p class="eyebrow">404</p>
+        <h1>{{ page_title }}</h1>
+        <p class="lead">{{ page_message }}</p>
+        <p>If you expected this page to exist, contact <a href="mailto:{{ support_email }}">{{ support_email }}</a>.</p>
+        <a class="button button-primary" href="{{ url_for('main.home') }}">Return Home</a>
+    </div>
+</section>
+{% endblock %}

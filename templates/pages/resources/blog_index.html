@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}TMH Blog | {{ site_settings.name }}{% endblock %}
+
+{% block content %}
+<section class="hero hero-page">
+    <div class="wrapper narrow">
+        <p class="eyebrow">Insights</p>
+        <h1>TMH Blog</h1>
+        <p class="lead">Articles and reflections on health, relationships, money, confidence, and healthy ageing through midlife.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrapper card-grid">
+        {% for post in posts %}
+            <article class="card">
+                <p class="card-tag">{{ post.category }} | {{ post.date_label }}</p>
+                <h2>{{ post.title }}</h2>
+                <p>{{ post.excerpt }}</p>
+                <p><strong>{{ post.read_time }}</strong></p>
+                <a class="text-link" href="{{ url_for('main.blog_detail', slug=post.slug) }}">Read more</a>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

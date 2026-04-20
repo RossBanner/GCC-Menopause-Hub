@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Meet Our Specialists | {{ site_settings.name }}{% endblock %}
+
+{% block content %}
+<section class="hero hero-page">
+    <div class="wrapper narrow">
+        <p class="eyebrow">Trusted Voices</p>
+        <h1>Meet Our Specialists</h1>
+        <p class="lead">Explore contributors, coaches, therapists, and experts connected to the Hub's events and resources.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrapper card-grid">
+        {% for specialist in specialists %}
+            <article class="card">
+                <p class="card-tag">{{ specialist.role }}</p>
+                <h2>{{ specialist.name }}</h2>
+                <p><strong>{{ specialist.specialty }}</strong></p>
+                <p>{{ specialist.summary }}</p>
+                <a class="text-link" href="{{ url_for('main.specialist_detail', slug=specialist.slug) }}">View specialist</a>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
